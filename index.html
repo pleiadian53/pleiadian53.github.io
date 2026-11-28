@@ -335,22 +335,17 @@
         what happened to be assayed. An agent can do what a feature table cannot. It reaches across
         variant databases, tissue and tumor RNA-seq, and the literature not just to check a
         predicted site, but to go and find the evidence that would support one.</p>
-      <p>The meta layer is a series of models for questions of increasing difficulty, each one
-        measured against the base model rather than assumed to improve on it:
-        <a href="https://pleiadian53.github.io/agentic-spliceai/meta_layer/results/m1_canonical/">canonical sites</a>, then
-        <a href="https://pleiadian53.github.io/agentic-spliceai/meta_layer/results/m2_alternative/">alternative sites</a>, where it recovers about 90%
-        of the sites the base model finds at about 17%, then
-        <a href="https://pleiadian53.github.io/agentic-spliceai/meta_layer/results/m3_novel/">novel sites</a> that are missing from every major
-        annotation but supported by RNA-seq junctions, the only variant that beats the base model on
-        truth sets built independently of its training labels.</p>
-      <p><a href="https://github.com/pleiadian53/agentic-spliceai/tree/main/examples/meta_layer/docs/m4">M4</a>, the current focus, adds a perturbation to the question: when a
-        particular RNA-binding protein is knocked down, which splice sites change their usage, and
-        by how much? Its first benchmark is the honest kind. On a held-out regulator and held-out
-        genes a rule with no learning in it still beats the learned model, so the work now is a
-        position-level version that re-counts splice junctions from the read alignments instead of
-        taking a differential-splicing caller's event list, and scans whole regions, so it can
-        point to a site that becomes active only after the knockdown: the kind of cryptic splicing
-        seen when TDP-43 is lost in ALS.</p>
+      <p>The meta layer asks four questions of increasing difficulty, and each model is measured
+        against the base model rather than assumed to improve on it. The first two sharpen what is
+        already known: <a href="https://pleiadian53.github.io/agentic-spliceai/meta_layer/results/m1_canonical/">the splice sites every reference agrees
+        on</a>, then <a href="https://pleiadian53.github.io/agentic-spliceai/meta_layer/results/m2_alternative/">the alternative ones</a> a gene uses in some
+        tissues but not others. The third looks for
+        <a href="https://pleiadian53.github.io/agentic-spliceai/meta_layer/results/m3_novel/">sites missing from every reference catalog</a> but visible in
+        RNA-seq data, which is where new isoforms come from. The
+        <a href="https://github.com/pleiadian53/agentic-spliceai/tree/main/examples/meta_layer/docs/m4">fourth</a>, the current focus, asks a different kind of question: when a
+        regulatory protein is lost, which splice sites change, and by how much? That is the form a
+        disease often takes, as when TDP-43 is lost in ALS and the cell begins splicing at sites it
+        normally never uses.</p>
       <p>Builds on <a href="https://github.com/pleiadian53/meta-spliceai">meta-spliceai</a>, the
         foundation-adaptor predecessor. Its research agent, Nexus, came from agentic-ai-lab.</p>
       <p class="links"><a href="https://pleiadian53.github.io/agentic-spliceai/">Documentation</a>
@@ -405,23 +400,24 @@
         the idea from GRL, so the same model reads as a world model that rolls a state forward
         under an intervention, as in digital phenotyping.</p>
       <p><strong><a href="https://github.com/pleiadian53/ssl-lab/tree/main/examples/perturbation_response">Single-cell
-        perturbation response</a></strong> is the flagship study: Norman 2019 Perturb-seq, twenty
-        two-gene combinations held out of training, and the task of generating each perturbed cell
-        population. Fifteen pre-registered rounds in, the headline is a negative result worth
-        stating plainly. Adding the two measured single-gene effects is still the most accurate
-        prediction of a combination's mean effect, and no learned model here has beaten it. What
-        the generative stack adds is the part addition cannot do at all, a population with
-        calibrated spread. <a href="https://github.com/pleiadian53/ssl-lab/blob/main/examples/perturbation_response/docs/results/index.md">Every
-        round is written up</a>, including two findings that turned out to be measurement
-        artifacts.</p>
+        perturbation response</a></strong> is the flagship study. Switching on one gene changes the
+        activity of thousands of others, and measuring that takes a sequencing run, so combinations
+        of genes multiply far past what any lab can afford to run. The study holds back twenty
+        two-gene combinations and asks the model to produce the cells the experiment would have
+        produced. The honest state of it is that the hardest thing to beat is arithmetic, adding
+        what each gene does on its own; where a generative model earns its place instead is in
+        producing a whole population of cells with realistic variation, which arithmetic cannot do.
+        <a href="https://github.com/pleiadian53/ssl-lab/blob/main/examples/perturbation_response/docs/results/index.md">Every round
+        is written up</a>.</p>
       <p><strong><a href="https://github.com/pleiadian53/ssl-lab/tree/main/examples/ecg_rhythm">ECG rhythm
-        classification</a></strong> is the companion study, and the one where pretraining pays off:
-        PTB-XL, 21,799 twelve-lead recordings. Hiding one-second spans and training the encoder to
-        predict their representations, then fine-tuning on labels for 5% of patients, adds 0.078
-        macro AUROC over the identical encoder trained from scratch, in five of five runs. The gain
-        fades to a tie once every patient is labeled.
-        <a href="https://github.com/pleiadian53/ssl-lab/blob/main/examples/ecg_rhythm/results/01-jepa-label-efficiency/README.md">Protocol
-        and results</a>.</p>
+        classification</a></strong> is the companion study, and the one where the method clearly
+        pays. Recording a ten-second ECG is routine; reading its rhythm takes a cardiologist. The
+        study measures how much a model can learn from unlabeled recordings before any labels
+        arrive, and the answer is that it matters most when labels are scarce: with only 5% of
+        patients labeled it is clearly ahead of the same model trained on labels alone, and once
+        every patient is labeled the advantage disappears.
+        <a href="https://github.com/pleiadian53/ssl-lab/blob/main/examples/ecg_rhythm/results/01-jepa-label-efficiency/README.md">The
+        protocol and results</a>.</p>
       <p>Deliberately modality-agnostic: methods mature here and return to genai-lab.</p>
       <p class="links"><a href="https://pleiadian53.github.io/ssl-lab/">Documentation</a></p>
     </article>
