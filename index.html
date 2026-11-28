@@ -387,9 +387,25 @@
         models such as Geneformer add as the source of cell embeddings. A second thread treats
         perturbations and interventions as <strong>action operators</strong> on the latent state,
         the idea from GRL, so the same model reads as a world model that rolls a state forward
-        under an intervention, as in digital phenotyping. A companion ECG study measures where
-        self-supervised pretraining pays off: with labels for 5% of patients it adds 0.078 AUROC,
-        and the gain fades to a tie with full labels.</p>
+        under an intervention, as in digital phenotyping.</p>
+      <p><strong><a href="https://github.com/pleiadian53/ssl-lab/tree/main/examples/perturbation_response">Single-cell
+        perturbation response</a></strong> is the flagship study: Norman 2019 Perturb-seq, twenty
+        two-gene combinations held out of training, and the task of generating each perturbed cell
+        population. Fifteen pre-registered rounds in, the headline is a negative result worth
+        stating plainly. Adding the two measured single-gene effects is still the most accurate
+        prediction of a combination's mean effect, and no learned model here has beaten it. What
+        the generative stack adds is the part addition cannot do at all, a population with
+        calibrated spread. <a href="https://github.com/pleiadian53/ssl-lab/blob/main/examples/perturbation_response/docs/results/index.md">Every
+        round is written up</a>, including two findings that turned out to be measurement
+        artifacts.</p>
+      <p><strong><a href="https://github.com/pleiadian53/ssl-lab/tree/main/examples/ecg_rhythm">ECG rhythm
+        classification</a></strong> is the companion study, and the one where pretraining pays off:
+        PTB-XL, 21,799 twelve-lead recordings. Hiding one-second spans and training the encoder to
+        predict their representations, then fine-tuning on labels for 5% of patients, adds 0.078
+        macro AUROC over the identical encoder trained from scratch, in five of five runs. The gain
+        fades to a tie once every patient is labeled.
+        <a href="https://github.com/pleiadian53/ssl-lab/blob/main/examples/ecg_rhythm/results/01-jepa-label-efficiency/README.md">Protocol
+        and results</a>.</p>
       <p>Deliberately modality-agnostic: methods mature here and return to genai-lab.</p>
       <p class="links"><a href="https://pleiadian53.github.io/ssl-lab/">Documentation</a></p>
     </article>

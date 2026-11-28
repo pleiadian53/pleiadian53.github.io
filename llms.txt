@@ -117,8 +117,16 @@ computational biology broadly rather than only at the RNA work above.
   likelihood-matched decoder. The encoder is a replaceable stage, so the same benchmark can ask
   what pretrained single-cell foundation models such as Geneformer add. A second thread treats perturbations and interventions as action
   operators on the latent state (from GRL), a world model for settings such as digital
-  phenotyping. A companion ECG study finds self-supervised pretraining adds 0.078 AUROC with 5% of
-  patients labeled and ties with full labels. Modality-agnostic; methods mature here and return
+  phenotyping. Two applied studies carry the work. Single-cell
+  perturbation response (Norman 2019 Perturb-seq, twenty two-gene combinations held out of
+  training): after fifteen pre-registered rounds, adding the two measured single-gene effects is
+  still the most accurate prediction of a combination's mean effect and no learned model has beaten
+  it, so the generative stack earns its place on population spread and calibration instead
+  (https://github.com/pleiadian53/ssl-lab/tree/main/examples/perturbation_response). ECG rhythm
+  classification (PTB-XL, 21,799 twelve-lead recordings): hiding one-second spans and predicting
+  their representations, then fine-tuning on labels for 5% of patients, adds 0.078 macro AUROC over
+  the same encoder trained from scratch, in five of five runs, and ties once every patient is
+  labeled (https://github.com/pleiadian53/ssl-lab/tree/main/examples/ecg_rhythm). Modality-agnostic; methods mature here and return
   to genai-lab. https://github.com/pleiadian53/ssl-lab · https://pleiadian53.github.io/ssl-lab/
 - **tabular-icl-lab** (open source, early stage): tabular foundation models and in-context
   learning (TabPFN) for computational biology, as strong tuning-free references for small,
