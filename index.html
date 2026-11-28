@@ -335,20 +335,22 @@
         what happened to be assayed. An agent can do what a feature table cannot. It reaches across
         variant databases, tissue and tumor RNA-seq, and the literature not just to check a
         predicted site, but to go and find the evidence that would support one.</p>
-      <p>The meta layer is a series of models for questions of increasing difficulty. M1 and M2
-        refine the base model's canonical and alternative splice sites. On alternative sites,
-        those annotated in Ensembl but missing from the MANE reference set, the meta model
-        recovers about 90% where the base model alone finds about 17%. M3 looks for novel sites
-        supported by RNA-seq junctions, and is the only variant that beats the base model on
+      <p>The meta layer is a series of models for questions of increasing difficulty, each one
+        measured against the base model rather than assumed to improve on it:
+        <a href="https://pleiadian53.github.io/agentic-spliceai/meta_layer/results/m1_canonical/">canonical sites</a>, then
+        <a href="https://pleiadian53.github.io/agentic-spliceai/meta_layer/results/m2_alternative/">alternative sites</a>, where it recovers about 90%
+        of the sites the base model finds at about 17%, then
+        <a href="https://pleiadian53.github.io/agentic-spliceai/meta_layer/results/m3_novel/">novel sites</a> that are missing from every major
+        annotation but supported by RNA-seq junctions, the only variant that beats the base model on
         truth sets built independently of its training labels.</p>
-      <p>M4, the current focus, adds a perturbation to the question: when a particular
-        RNA-binding protein is knocked down, which splice sites change their usage, and by how
-        much? Its training data come from ENCODE's knockdown RNA-seq of 232 RNA-binding proteins
-        in HepG2 cells, re-counted from the read alignments so that every splice junction is
-        measured, not only the alternative-splicing events a standard caller reports. A first
-        version predicts how known events respond to a knockdown. The version in development
-        scans a whole region, so it can point to a site that becomes active only after the
-        knockdown: the kind of cryptic splicing seen when TDP-43 is lost in ALS.</p>
+      <p><a href="https://github.com/pleiadian53/agentic-spliceai/tree/main/examples/meta_layer/docs/m4">M4</a>, the current focus, adds a perturbation to the question: when a
+        particular RNA-binding protein is knocked down, which splice sites change their usage, and
+        by how much? Its first benchmark is the honest kind. On a held-out regulator and held-out
+        genes a rule with no learning in it still beats the learned model, so the work now is a
+        position-level version that re-counts splice junctions from the read alignments instead of
+        taking a differential-splicing caller's event list, and scans whole regions, so it can
+        point to a site that becomes active only after the knockdown: the kind of cryptic splicing
+        seen when TDP-43 is lost in ALS.</p>
       <p>Builds on <a href="https://github.com/pleiadian53/meta-spliceai">meta-spliceai</a>, the
         foundation-adaptor predecessor. Its research agent, Nexus, came from agentic-ai-lab.</p>
       <p class="links"><a href="https://pleiadian53.github.io/agentic-spliceai/">Documentation</a>
