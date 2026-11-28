@@ -141,7 +141,11 @@ computational biology broadly rather than only at the RNA work above.
 - **tabular-icl-lab** (open source, early stage): tabular foundation models and in-context
   learning (TabPFN) for computational biology, as strong tuning-free references for small,
   structured biological data. First question, from ssl-lab: can an in-context learner predict the
-  genetic interaction that adding two single-gene effects misses? Longer term, priors built from
+  genetic interaction that adding two single-gene effects misses? It can: over all 131 gene pairs
+  in the screen, each predicted by a model that never saw it, it beats the arithmetic, and the rule
+  transfers to genes never seen in combination. That is the first result in either project to get
+  below arithmetic, and the two share one benchmark
+  (https://github.com/pleiadian53/tabular-icl-lab/blob/main/examples/perturbation_response/docs/results/index.md). Longer term, priors built from
   simulators of gene regulation under intervention. https://github.com/pleiadian53/tabular-icl-lab
 - **genai-lab** (open source): generative and predictive models (VAEs, diffusion, DiT, latent and
   flow matching, JEPA, foundation-model adaptation) for in-silico biological experimentation;
@@ -183,7 +187,12 @@ computational biology broadly rather than only at the RNA work above.
   Prognos Health. https://github.com/pleiadian53/loinc-predictor
 - **cf-ensemble** (open source): ensemble learning through latent-factor collaborative filtering
   for disease risk modeling and phenotyping, from work at the Icahn School of Medicine at Mount
-  Sinai. https://github.com/pleiadian53/cf-ensemble
+  Sinai. Revisited alongside tabular-icl-lab: the matrix of classifier predictions is the same kind
+  of object a tabular foundation model reads, a grid of numbers with some labels hidden, and what
+  differs is what each method may use. cf-ensemble fits the unlabeled instances' predictions along
+  with everything else, so a prediction depends on the whole test set; a pretrained tabular model
+  scores each row on its own with no training. Comparing them on equal terms is the next experiment
+  on its ledger. https://github.com/pleiadian53/cf-ensemble
 
 ### Other Projects (incubating)
 

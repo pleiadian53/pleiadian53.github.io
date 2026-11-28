@@ -438,9 +438,13 @@
         with no training and a full predictive distribution, which makes it a strong, tuning-free
         reference wherever biological data end up small and structured. Its first question comes
         from ssl-lab: adding two single-gene effects is very hard to beat in perturbation data, so
-        can an in-context learner predict the genetic interaction that additivity misses? Longer
-        term the prior becomes the lever, fitted to a simulator of gene regulation under
-        intervention so that the model's inductive bias encodes how the system works.</p>
+        can an in-context learner predict what addition misses? It can. Over all 131 gene pairs in
+        the screen, each predicted by a model that never saw it, it beats the arithmetic, and the
+        rule it learns still works for genes never seen in combination at all. That is the first
+        result in either project to get below arithmetic, which is why the two share one
+        <a href="https://github.com/pleiadian53/tabular-icl-lab/blob/main/examples/perturbation_response/docs/results/index.md">benchmark and one way of reporting</a>. Longer term the prior becomes
+        the lever, fitted to a simulator of gene regulation under intervention so that the model's
+        inductive bias encodes how the system works.</p>
     </article>
 
     <article class="proj">
@@ -554,6 +558,13 @@
         instances as the two sides of a recommendation problem, and let matrix factorization
         reweight unreliable predictions. Built for disease risk modeling and phenotyping during my
         time at the Icahn School of Medicine at Mount&nbsp;Sinai.</p>
+      <p>Revisiting it alongside tabular-icl-lab was clarifying. The matrix of classifier
+        predictions is the same kind of object a tabular foundation model reads: a grid of numbers
+        with some of the labels hidden. What differs is what each method may use. cf-ensemble fits
+        the unlabeled instances' predictions along with everything else, so a prediction can depend
+        on the whole test set and a newly arrived instance means refitting; a pretrained tabular
+        model scores each row on its own, with no training at all. Putting the two on equal terms
+        is <a href="https://github.com/pleiadian53/cf-ensemble/blob/main/examples/real_world/docs/results/index.md">the next experiment</a> on this project's ledger.</p>
       <p class="links"><a href="https://pleiadian53.github.io/cf-ensemble/">Documentation</a></p>
     </article>
 
