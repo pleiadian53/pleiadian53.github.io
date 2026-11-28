@@ -130,7 +130,13 @@ computational biology broadly rather than only at the RNA work above.
   any labels arrive. It matters most when labels are scarce: with 5% of patients labeled the
   pretrained model is clearly ahead of the same model trained on labels alone, and the advantage
   disappears once every patient is labeled
-  (https://github.com/pleiadian53/ssl-lab/tree/main/examples/ecg_rhythm). Modality-agnostic; methods mature here and return
+  (https://github.com/pleiadian53/ssl-lab/tree/main/examples/ecg_rhythm). Coming up: digital phenotyping, where acting on a latent state earns its name. Perturbing a
+  cell is a single intervention and the measurement destroys the cell, so no trajectory is left
+  to continue; a person monitored over months is the opposite case, the same subject under one
+  change after another in sleep, diet or medication, which is where planning inside the model's
+  own state space starts to mean something
+  (https://pleiadian53.github.io/ssl-lab/generative_jepa/12-application-digital-phenotyping/).
+  Modality-agnostic; methods mature here and return
   to genai-lab. https://github.com/pleiadian53/ssl-lab · https://pleiadian53.github.io/ssl-lab/
 - **tabular-icl-lab** (open source, early stage): tabular foundation models and in-context
   learning (TabPFN) for computational biology, as strong tuning-free references for small,
