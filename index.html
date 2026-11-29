@@ -65,13 +65,19 @@
       only partly known, and simple baselines that are surprisingly hard to beat. My interest is
       in AI/ML for scientific discovery across <strong>biological and physical systems</strong>.</p>
     <p>I am currently developing several ML/AI R&amp;D ideas, with biology as the main setting.</p>
-    <p>The first is <strong>generative modeling of experimental data</strong>. Generative models
-      can already produce realistic images and video, and I am developing methods that do the same
-      for biological experiments. For example, given a population of cells and a genetic
-      perturbation that has never been tested, the model should produce the gene-expression
-      measurements the experiment would have yielded, accurately enough that they could be used the
-      way measured data is. The methods draw on generative modeling and self-supervised learning:
-      VAE families, diffusion, flow matching and JEPA.</p>
+    <p>The first is <strong>generative modeling of experimental data</strong>. For images and
+      video the methods are mature: <a href="https://arxiv.org/abs/2112.10752">latent diffusion</a>,
+      <a href="https://arxiv.org/abs/2210.02747">flow matching</a> and <a href="https://arxiv.org/abs/2212.09748">diffusion transformers</a> made
+      photorealistic generation routine. Complex scientific data has not followed. Two
+      peer-reviewed benchmarks from 2025 found that deep-learning predictors of a cell's response
+      to a genetic perturbation <a href="https://doi.org/10.1038/s41592-025-02772-6">do not yet beat simple linear baselines</a>, and
+      that single-cell foundation models can be <a href="https://doi.org/10.1186/s13059-025-03574-x">outperformed by simpler
+      methods</a> on the tasks they were built for. My own benchmark reproduces this: adding the
+      two single-gene effects is still the hardest thing to beat. Closing that gap is the work.
+      Given a population of cells and a genetic perturbation that has never been tested, the model
+      should produce the gene-expression measurements the experiment would have yielded, accurately
+      enough that they could be used the way measured data is. The methods draw on generative
+      modeling and self-supervised learning: VAE families, diffusion, flow matching and JEPA.</p>
     <p>The second is <strong>action operators</strong>. Instead of treating an intervention, such as
       switching on a gene in a cell, as a label attached to the data, the model represents it as a
       mathematical operator that transforms the cell's state. Operators can be combined and

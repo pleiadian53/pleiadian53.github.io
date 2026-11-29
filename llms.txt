@@ -26,11 +26,16 @@ across **biological and physical systems**.
 He is currently developing several ML/AI R&D ideas, with biology as the main setting.
 
 The first is generative modeling of experimental data (ssl-lab, genai-lab, tabular-icl-lab).
-Generative models can already produce realistic images and video, and he is developing methods
-that do the same for biological experiments. For example, given a population of cells and a
-genetic perturbation that has never been tested, the model should produce the gene-expression
-measurements the experiment would have yielded, accurately enough that they could be used the way
-measured data is. The methods draw on generative modeling and self-supervised learning: VAE
+For images and video the methods are mature: latent diffusion (https://arxiv.org/abs/2112.10752), flow
+matching (https://arxiv.org/abs/2210.02747) and diffusion transformers (https://arxiv.org/abs/2212.09748) made photorealistic generation routine.
+Complex scientific data has not followed. Two peer-reviewed benchmarks from 2025 found that
+deep-learning predictors of a cell's response to a genetic perturbation do not yet beat simple
+linear baselines (https://doi.org/10.1038/s41592-025-02772-6) and that single-cell foundation models can be outperformed by simpler
+methods on the tasks they were built for (https://doi.org/10.1186/s13059-025-03574-x); his own benchmark reproduces this, with the sum
+of two single-gene effects still the hardest thing to beat. Closing that gap is the work. Given a
+population of cells and a genetic perturbation that has never been tested, the model should
+produce the gene-expression measurements the experiment would have yielded, accurately enough that
+they could be used the way measured data is. The methods draw on generative modeling and self-supervised learning: VAE
 families, diffusion, flow matching and JEPA.
 
 The second is action operators (GRL, ssl-lab, protein-ml-lab). Instead of treating an
